@@ -479,7 +479,7 @@ let simple_pc_branch premisse (env, id) branch sigma goal =
           i, [], hrec, []
         | _ -> assert false (* TODO? *) in
 
-      let dep_pred_correct = fresh_id (Id.to_string dep_pred ^ "_correct") in
+      let dep_pred_correct = Id.of_string (Id.to_string dep_pred ^ "_correct") in (* Not a fresh name since it can be a correct for another call *)
       let ti = mk_ti_n (tacs@[APPLYPROPIN (dep_pred_correct, hrec)]) in
       ((i, hn)::hname_index, ti::til, pmn, i, recvars@rv)
     else match at with
